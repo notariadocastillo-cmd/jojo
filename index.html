@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día del Padre</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Poppins,sans-serif;
+overflow:hidden;height:100vh;color:#fff;
+background:radial-gradient(circle at top,#1e3a8a,#0f172a,#020617);
+}
+.stars,.overlay{position:fixed;inset:0}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:0.3;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:1;box-shadow:0 0 15px #fff}}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;z-index:2;padding:20px}
+.hero h1{font-size:clamp(2rem, 8vw, 4.5rem);text-shadow:0 0 20px gold;line-height:1.2}
+.hero p{margin:15px;font-size:clamp(1rem, 4vw, 1.5rem)}
+.btn{padding:18px 40px;border:none;border-radius:50px;background:gold;font-weight:bold;cursor:pointer;font-size:clamp(0.9rem, 3vw, 1.1rem);box-shadow:0 4px 15px rgba(254,204,0,0.4)}
+.superman{position:absolute;left:-400px;top:10%;animation:fly 4s forwards;z-index:1}
+.superman img{width:clamp(150px, 25vw, 280px)}
+@keyframes fly{to{left:5%}}
+.boom{position:absolute;right:5%;top:10%;animation:pulse 1.5s infinite;z-index:1}
+.boom img{width:clamp(120px, 20vw, 220px)}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* Animación de vuelo continuo para papa.png */
+.papa-volando{
+position:absolute;
+right:-350px; /* Inicia fuera de la pantalla por la derecha */
+bottom:15%;
+z-index:1;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:visible;
+animation:flyPapa 10s infinite linear;
+}
+.papa-volando img{
+width:auto;
+height:clamp(140px, 25vh, 260px);
+max-width:100%;
+object-fit:contain;
+}
+@keyframes flyPapa{
+0%{
+  right:-350px;
+  transform:translateY(0) rotate(0deg);
+}
+25%{
+  transform:translateY(-40px) rotate(-5deg);
+}
+50%{
+  transform:translateY(10px) rotate(3deg);
+}
+75%{
+  transform:translateY(-30px) rotate(-4deg);
+}
+100%{
+  right:110%; /* Cruza toda la pantalla hacia la izquierda */
+  transform:translateY(0) rotate(0deg);
+}
+}
+
+.overlay{display:none;justify-content:center;align-items:center;backdrop-filter:blur(15px);z-index:10;padding:20px}
+.card-container{perspective:2500px;width:100%;max-width:900px;display:flex;justify-content:center;align-items:center}
+.card{width:100%;height:min(600px, 80vh);position:relative;transform-style:preserve-3d;transition:5s}
+.card.open{transform:rotateY(180deg)}
+.front,.inside{position:absolute;inset:0;backface-visibility:hidden;border-radius:25px;overflow-y:auto;overflow-x:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.5);padding:20px}
+.front{background:#fff;color:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+.front img{width:100%;max-width:380px;height:auto}
+.front h2{font-size:clamp(1.8rem, 5vw, 3rem);text-align:center}
+.inside{transform:rotateY(180deg);background:#fff;color:#111;text-align:center;display:flex;flex-direction:column;align-items:center}
+.inside img{width:100%;max-width:250px;height:auto;margin-bottom:15px;flex-shrink:0}
+.inside h2{color:#dc2626;font-size:clamp(1.8rem, 5vw, 3rem);margin-bottom:15px;flex-shrink:0}
+.mensaje-premium{
+font-family:'Great Vibes',cursive;
+font-size:clamp(1.3rem, 4.5vw, 2.1rem);line-height:1.6;max-width:800px;margin:auto;color:#1e293b;white-space:pre-line
+}
+.final-award{width:100%;max-width:300px;height:auto;margin-top:20px;filter:drop-shadow(0 0 25px gold);animation:award 2s infinite alternate;display:block;margin-left:auto;margin-right:auto}
+@keyframes award{to{transform:scale(1.05)}}
+.heart{position:absolute;animation:up 8s linear forwards;z-index:1;user-select:none;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+
+@media(max-width:600px){
+.superman{top:5%}
+.boom{top:5%;right:2%}
+.inside{padding:15px 10px}
+.papa-volando{bottom:20%}
+.papa-volando img{height:clamp(110px, 20vh, 160px);}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="audio.mp3.aac" loop preload="auto" crossorigin="anonymous"></audio>
+
+<div class="stars" id="stars"></div>
+
+<div class="superman"><img src="animacion1.png"></div>
+<div class="boom"><img src="animacion2.png"></div>
+<div class="papa-volando"><img src="papa.png"></div>
+
+<section class="hero">
+<h1>FELIZ DÍA DEL PADRE</h1>
+<p>Para el héroe más grande de todos.</p>
+<button class="btn" id="openCard">ABRIR MENSAJE ❤️</button>
+</section>
+
+<div class="overlay" id="overlay">
+<div class="card-container">
+<div class="card" id="card">
+<div class="front">
+<img src="animacion4.png">
+<h2>El Mejor Padre</h2>
+</div>
+<div class="inside">
+<img src="animacion3.png">
+<h2>¡Feliz Día!</h2>
+<div id="mensaje" class="mensaje-premium"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+for(let i=0;i<220;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ let z=Math.random()*3+1;
+ s.style.width=z+'px';s.style.height=z+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ document.getElementById('stars').appendChild(s);
+}
+
+setInterval(()=>{
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'%';
+ h.style.bottom='-20px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},600);
+
+const reproductor = document.getElementById('music');
+
+document.getElementById('openCard').onclick=()=>{
+ const AudioContext = window.AudioContext || window.webkitAudioContext;
+ if (AudioContext) {
+   const context = new AudioContext();
+   if (context.state === 'suspended') {
+     context.resume();
+   }
+ }
+
+ reproductor.play().catch((err)=>{
+   console.log("Reintento de reproducción activa debido a restricciones.");
+   let audioAlternativo = new Audio('audio.mp3.aac');
+   audioAlternativo.loop = true;
+   audioAlternativo.play().catch(e => console.log("Audio bloqueado localmente"));
+ });
+
+ overlay.style.display='flex';
+
+ setTimeout(()=>{
+   card.classList.add('open');
+   confetti({particleCount:400,spread:180,origin:{y:0.6}});
+   escribir();
+ },3000);
+};
+
+function escribir(){
+const texto=`Paso por aquí para desearle un excelente día y agradecerle profundamente por el cariño y todo el apoyo que siempre nos brinda, pero sobre todo, para reconocer el gran ejemplo de constancia, trabajo duro y dedicación que es para mí.
+
+Gracias por enseñarme con sus acciones, por nunca rendirse y por estar siempre presente.
+
+Le deseo mucha felicidad, salud y bendiciones.
+
+¡Feliz Día!
+
+Un fuerte abrazo ❤️`;
+
+let i=0;
+const area=document.getElementById('mensaje');
+const t=setInterval(()=>{
+ area.innerHTML+=texto.charAt(i);
+ i++;
+ if(i>=texto.length){
+   clearInterval(t);
+   area.innerHTML += '<br><img src="animacion4.png" class="final-award">';
+ }
+},45);
+}
+</script>
+</body>
+</html>
